@@ -1,0 +1,445 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* THEME COLORS */
+:root {
+    --primary-yellow: #FDD835;
+    --primary-red: #D32F2F;
+    --yellow-dark: #FBC02D;
+    --red-dark: #B71C1C;
+    --yellow-light: #FFF8E1;
+    --beige: #F5F5DC;
+    --white: #FFFFFF;
+    --dark: #333333;
+    --gray: #666666;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* NAVIGATION */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-dark));
+    box-shadow: 0 2px 15px rgba(253, 216, 53, 0.4);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo-img {
+    height: 55px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary-red);
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, var(--primary-red));
+    color: white;
+    text-align: center;
+    padding: 120px 20px 80px;
+    margin-top: 70px;
+}
+
+.header-title {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.header-subtitle {
+    font-size: 1.2rem;
+}
+
+/* SECTION */
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+}
+
+.hero-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 2rem;
+}
+
+/* PRODUCTS */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* MENU */
+.menu-section {
+    background: var(--yellow-light);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.menu-item {
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+}
+
+.menu-item img {
+    width: 40%;
+    object-fit: cover;
+}
+
+.menu-content {
+    padding: 20px;
+}
+
+/* ✅ SIGNUP CENTERED */
+.signup-section {
+    background: var(--yellow-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.signup-form {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* FORM INPUTS */
+.form-group input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+/* CONTACT */
+.contact-section {
+    background: var(--beige);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+.contact-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* BUTTON */
+.btn-primary {
+    background: var(--primary-red);
+    color: white;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--red-dark);
+}
+
+/* ✅ FOOTER (CENTER + RED) */
+.footer {
+    background: var(--primary-red);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column;
+    }
+    .contact-content {
+        grid-template-columns: 1fr;
+    }
+    .menu-item {
+        flex-direction: column;
+    }
+    .menu-item img {
+        width: 100%;
+    }
+}
+
+/* =================== MENU ENHANCEMENTS =================== */
+
+/* Bread titles in red like footer */
+.menu-content h3 {
+    color: var(--primary-red);
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+/* Add to Order button */
+.order-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-dark));
+    color: var(--dark);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.order-btn:hover {
+    background: linear-gradient(135deg, var(--yellow-dark), var(--primary-yellow));
+    color: var(--white);
+}
+
+/* Price under button */
+.price {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+/* Hover effect on menu items */
+.menu-item:hover {
+    transform: translateY(-5px);
+    transition: transform 0.3s ease;
+}
+
+.menu-item img:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+/* Responsive buttons */
+@media (max-width: 768px) {
+    .order-btn {
+        width: 100%;
+    }
+}
+/* Home page headings colored like menu bread titles */
+.featured-products .product-card h3 {
+    color: var(--primary-red); /* same red as menu bread titles */
+}
+/* Bottom section of menu items: button + price aligned and appealing */
+.menu-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* ensures bottom alignment */
+    height: 100%; /* make content fill the menu card */
+}
+
+.menu-content .order-price {
+    display: flex;
+    justify-content: space-between; /* button left, price right */
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* Style the Add to Order button */
+.menu-content .order-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary-yellow), var(--yellow-dark));
+    color: var(--dark);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu-content .order-btn:hover {
+    background: linear-gradient(135deg, var(--yellow-dark), var(--primary-yellow));
+    color: var(--white);
+}
+
+/* Style the price */
+.menu-content .price {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--dark);
+}
+
+/* Make the bottom section responsive */
+@media (max-width: 768px) {
+    .menu-content .order-price {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    .menu-content .order-btn {
+        width: 100%;
+    }
+}
+/* ================= HERO MAIN (NEW) ================= */
+.hero-main {
+    position: relative;
+    height: 100vh;
+    background: url('pandesal.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Dark overlay */
+.hero-main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+/* Content */
+.hero-main .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.hero-main h1 {
+    font-size: 4rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.hero-main p {
+    font-size: 1.4rem;
+    color: #f5f5f5;
+    margin-bottom: 30px;
+}
+
+/* Button */
+.hero-main .btn {
+    background: var(--primary-red);
+    color: white;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.hero-main .btn:hover {
+    background: var(--red-dark);
+    transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-main h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-main p {
+        font-size: 1.1rem;
+    }
+}
